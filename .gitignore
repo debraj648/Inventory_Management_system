@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Database file (auto-generated on first run)
+backend/db/ims.db
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/

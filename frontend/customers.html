@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMS - Customers</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="mobile-header"><button class="menu-toggle" id="menuToggle">☰</button>
+        <h2>📦 IMS</h2>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>📦 IMS</h2>
+                <div class="user-badge">
+                    <div class="avatar" id="userAvatar">A</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Admin</div>
+                        <div class="user-role" id="userRole">Admin</div>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-label">Main</div>
+                <a href="/dashboard.html" class="nav-item" data-page="dashboard"><span class="nav-icon">📊</span>
+                    Dashboard</a>
+                <div class="nav-label">Management</div>
+                <a href="/categories.html" class="nav-item" data-page="categories"><span class="nav-icon">📁</span>
+                    Categories</a>
+                <a href="/products.html" class="nav-item" data-page="products"><span class="nav-icon">📦</span>
+                    Products</a>
+                <a href="/customers.html" class="nav-item" data-page="customers"><span class="nav-icon">👥</span>
+                    Customers</a>
+                <div class="nav-label">Orders</div>
+                <a href="/orders.html" class="nav-item" data-page="orders"><span class="nav-icon">🛒</span> New
+                    Order</a>
+                <a href="/view-orders.html" class="nav-item" data-page="view-orders"><span class="nav-icon">📋</span>
+                    View Orders</a>
+                <div class="nav-label">Admin</div>
+                <a href="/users.html" class="nav-item" data-page="users" id="navUsers"><span class="nav-icon">🔑</span>
+                    Users</a>
+            </nav>
+            <div class="sidebar-footer"><button class="btn-logout" id="btnLogout"><span>🚪</span> Sign Out</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Customers</h1>
+                    <p>Manage customer information</p>
+                </div>
+                <button class="btn btn-primary" id="btnAddCustomer"><span>+</span> Add Customer</button>
+            </div>
+            <div class="card">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                                <th>Orders</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersBody">
+                            <tr>
+                                <td colspan="6" class="text-center text-muted" style="padding:2rem">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="customerModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add Customer</h3><button class="modal-close"
+                    onclick="closeModal('customerModal')">✕</button>
+            </div>
+            <form id="customerForm">
+                <div class="modal-body">
+                    <div class="form-group"><label for="custName">Full Name</label><input type="text" id="custName"
+                            class="form-control" placeholder="Enter customer name" required></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="custEmail">Email</label><input type="email" id="custEmail"
+                                class="form-control" placeholder="Enter email"></div>
+                        <div class="form-group"><label for="custPhone">Phone</label><input type="text" id="custPhone"
+                                class="form-control" placeholder="Enter phone"></div>
+                    </div>
+                    <div class="form-group"><label for="custAddress">Address</label><textarea id="custAddress"
+                            class="form-control" placeholder="Enter address"></textarea></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary"
+                        onclick="closeModal('customerModal')">Cancel</button><button type="submit"
+                        class="btn btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/customers.js"></script>
+</body>
+
+</html>
